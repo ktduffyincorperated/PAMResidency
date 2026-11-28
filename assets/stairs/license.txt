@@ -1,0 +1,11 @@
+Model Information:
+* title:	Stairs
+* source:	https://sketchfab.com/3d-models/stairs-7a99eedc353940b7ada72d66d004cf02
+* author:	proxy_doug (https://sketchfab.com/proxy_doug)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Stairs" (https://sketchfab.com/3d-models/stairs-7a99eedc353940b7ada72d66d004cf02) by proxy_doug (https://sketchfab.com/proxy_doug) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
