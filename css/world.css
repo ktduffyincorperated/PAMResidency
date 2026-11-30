@@ -19,3 +19,27 @@ body {
   position: absolute;
   z-index: 1;
 }
+
+#firstCollideMsg {
+  position: relative;
+  margin: 10vh auto;
+  display: flex;
+  flex-direction: row;
+}
+
+#firstCollideMsg {
+  position: relative;
+  margin: 10vh auto;
+}
+
+.firstLine {
+  flex: 10;
+  font-size: 2rem;
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.closeFirstX {
+  flex: 1;
+  border: 2px #d9faa0 solid;
+}

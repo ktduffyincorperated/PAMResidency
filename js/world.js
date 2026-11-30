@@ -8,10 +8,16 @@ import FakeGlowMaterial from "/js/FakeGlowMaterial.js";
 const popUp = document.getElementById("interfaceOne");
 const firstPop = document.getElementById("firstCollideMsg");
 const closeX = document.getElementById("closeFirstX");
+const closeAll = document.querySelector(".closeButtonOne");
 
 closeX.addEventListener("click", (event) => {
   console.log("CLOSE BUTTON CLICKED");
   firstPop.style.display = "none";
+  controls.unlock();
+});
+
+closeAll.addEventListener("click", (event) => {
+  popUp.style.display = "none";
   controls.lock();
 });
 
@@ -226,7 +232,7 @@ function checkCollisions() {
 
         // Display the first collision popup
         popUp.style.display = "block";
-        firstPop.style.display = "block";
+        firstPop.style.display = "flex";
 
         // Release the mouse so the user can click
         controls.unlock();
