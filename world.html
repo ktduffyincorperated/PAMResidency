@@ -1,15 +1,30 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>PAM</title>
-    <link rel="stylesheet" href="./css/world.css">
-</head>
-<body>
+    <link rel="stylesheet" href="./css/world.css" />
+  </head>
+  <body>
     <script type="module" src="./js/world.js"></script>
+    <script type="module" src="./js/interface.js"></script>
 
-    <!-- <canvas id="c"></canvas> -->
+    <div id="firstCollideMsg">
+      <p>
+        You have collided with the first plane! This is a message that will
+        appear when the collision occurs.
+      </p>
+      <button id="closeFirstX">Close</button>
+    </div>
 
-</body>
+    <div id="interfaceOne">
+      <h2>title</h2>
+      <p>
+        TASK:lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+        eiusmod tempor incididunt ut labore et dolore magna aliqua.
+      </p>
+      <div class="closeButtonOne">return to world</div>
+    </div>
+  </body>
 </html>
