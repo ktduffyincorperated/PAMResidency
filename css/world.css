@@ -23,7 +23,6 @@ body {
 #firstCollideMsg {
   position: relative;
   margin: 10vh auto;
-  display: flex;
   flex-direction: row;
 }
 
@@ -33,13 +32,21 @@ body {
 }
 
 .firstLine {
-  flex: 10;
+  display: flex;
   font-size: 2rem;
   text-align: center;
   margin-top: 2rem;
 }
 
+#firstTitle {
+  flex: 10;
+}
+
 .closeFirstX {
   flex: 1;
   border: 2px #d9faa0 solid;
+}
+
+.secondLine {
+  display: block;
 }

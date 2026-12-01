@@ -232,7 +232,7 @@ function checkCollisions() {
 
         // Display the first collision popup
         popUp.style.display = "block";
-        firstPop.style.display = "flex";
+        firstPop.style.display = "block";
 
         // Release the mouse so the user can click
         controls.unlock();
