@@ -1,7 +1,99 @@
+@font-face {
+  font-family: "Harmatten";
+  src: url(/assets/fonts/Merchant\ Copy\ Wide.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "MerchantCopy";
+  src: url(../assets/fonts/MerchantWide.woff2);
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 html,
 body {
   margin: 0;
   height: 100%;
+  overflow: hidden;
+}
+
+#begin {
+  width: 100vw;
+  height: 100vh;
+}
+
+.backgroundImage {
+  position: absolute;
+  width: 60vw;
+  left: 20vw;
+  z-index: 1;
+  margin-bottom: 3vh;
+}
+
+.titleBar {
+  width: 60vw;
+  height: 8vh;
+  background-color: #fcf0f6;
+  margin: 0 auto;
+  font-family: "MerchantCopy", sans-serif;
+  text-align: center;
+  font-size: 2em;
+  color: #736091;
+  letter-spacing: 0.5em;
+  padding-top: 3vh;
+  margin: 7vh 0 0 0;
+  z-index: 1000;
+}
+
+.containType {
+  width: 20vw;
+  position: relative;
+}
+
+.containType img {
+  position: absolute;
+  width: 20vw;
+  left: 40vw;
+  z-index: 1000;
+}
+
+.bottomBut {
+  display: flex;
+  width: 45vw;
+  margin: 0 auto;
+}
+
+.buttonBegin,
+.buttonSkip {
+  font-family: "MerchantCopy", sans-serif;
+  position: relative;
+  text-align: center;
+  background-color: #f4e1f9;
+  /* width: 7.5vw; */
+  height: 1vh;
+  padding: 2.5vh 0;
+  flex: 1;
+  color: #736091;
+  margin-top: -5vh;
+  z-index: 1000;
+}
+
+.buttonNull {
+  flex: 2;
+}
+
+.containTrap {
+  width: 80vw;
+  display: block;
+  margin: 10vh auto 0 auto;
+  z-index: 1;
+}
+
+.trap {
+  width: 80vw;
+  margin: 0 auto;
+  height: 80vh;
 }
 
 #firstCollideMsg {
