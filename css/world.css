@@ -63,6 +63,15 @@ body {
   }
 }
 
+#controls img {
+  position: absolute;
+  bottom: 1vw;
+  right: 1vh;
+  width: 30vw;
+
+  z-index: 2000;
+}
+
 #popUpOne,
 #popUpTwo,
 #popUpThree,
@@ -291,6 +300,19 @@ body {
 .containTypeSix img {
   position: absolute;
   width: 10vw;
+  z-index: 1000;
+}
+
+.containTypeSeven {
+  width: 10vw;
+  position: absolute;
+  top: 28vh;
+  left: 41vw;
+}
+
+.containTypeSeven img {
+  position: absolute;
+  width: 17vw;
   z-index: 1000;
 }
 

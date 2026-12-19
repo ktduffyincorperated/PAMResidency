@@ -79,6 +79,13 @@ closeButtons.forEach((button) => {
 
 const scene = new THREE.Scene();
 
+const ambientLight = new THREE.AmbientLight(0xb3ff00, 0.5);
+scene.add(ambientLight);
+
+const pointLight = new THREE.PointLight(0xb3ff00, 100);
+pointLight.position.set(5, 5, 5);
+scene.add(pointLight);
+
 // CAMERA ///////////////////////////////////
 
 const camera = new THREE.PerspectiveCamera(
@@ -119,7 +126,7 @@ const fogColor = 0x110024;
 
 scene.background = new THREE.Color(fogColor);
 
-scene.fog = new THREE.FogExp2(fogColor, 0.8);
+scene.fog = new THREE.FogExp2(fogColor, 0.1);
 
 // PLANE ONE - yellow green///////////////////////////////////
 
@@ -600,6 +607,7 @@ function checkCollisionOne() {
 
   // Trigger popup when entering collision sphere
   if (touching && !isCollidingOne) {
+    playDeepSound();
     console.log("COLLISION WITH PLANE ONE");
 
     isCollidingOne = true;
@@ -645,6 +653,7 @@ function checkCollisionTwo() {
   const touching = cameraBox.intersectsSphere(spherePlaneTwo);
 
   if (touching && !isCollidingTwo) {
+    playDeepSound();
     console.log("COLLISION WITH PLANE TWO");
 
     isCollidingTwo = true;
@@ -672,6 +681,7 @@ function checkCollisionThree() {
 
   // Trigger popup when entering collision sphere
   if (touching && !isCollidingThree) {
+    playDeepSound();
     console.log("COLLISION WITH PLANE THREE");
 
     isCollidingThree = true;
@@ -696,6 +706,7 @@ function checkCollisionFour() {
 
   // Trigger popup when entering collision sphere
   if (touching && !isCollidingFour) {
+    playDeepSound();
     console.log("COLLISION WITH PLANE FOUR");
 
     isCollidingFour = true;
@@ -720,6 +731,7 @@ function checkCollisionFive() {
 
   // Trigger popup when entering collision sphere
   if (touching && !isCollidingFive) {
+    playDeepSound();
     console.log("COLLISION WITH PLANE FIVE");
 
     isCollidingFive = true;
@@ -744,6 +756,7 @@ function checkCollisionSix() {
 
   // Trigger popup when entering collision sphere
   if (touching && !isCollidingSix) {
+    playDeepSound();
     console.log("COLLISION WITH PLANE SIX");
 
     isCollidingSix = true;
@@ -768,6 +781,7 @@ function checkCollisionSeven() {
 
   // Trigger popup when entering collision sphere
   if (touching && !isCollidingSeven) {
+    playDeepSound();
     console.log("COLLISION WITH PLANE SEVEN");
 
     isCollidingSeven = true;
@@ -791,6 +805,145 @@ renderer.domElement.addEventListener("click", () => {
   controls.lock();
 });
 
+// CYLINDERS ///////////////////////////////////
+
+const cylinderGeometry = new THREE.CylinderGeometry(
+  0.05, // top radius
+  0.05, // bottom radius
+  2, // height
+  64, // radial segments
+  1, // height segments
+);
+
+const cylinderMaterial = new THREE.ShaderMaterial({
+  vertexShader: `
+    varying vec3 vNormal;
+    varying vec3 vViewPosition;
+
+    void main() {
+      vNormal = normalize(normalMatrix * normal);
+
+      vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+
+      vViewPosition = -mvPosition.xyz;
+
+      gl_Position = projectionMatrix * mvPosition;
+    }
+  `,
+
+  fragmentShader: `
+    varying vec3 vNormal;
+    varying vec3 vViewPosition;
+
+    void main() {
+
+      vec3 normal = normalize(vNormal);
+      vec3 viewDirection = normalize(vViewPosition);
+
+      float angle = clamp(
+        dot(normal, viewDirection), 0.0, 1.0
+      );
+
+      float fresnel = 1.0 - angle;
+
+      vec3 color = 0.5 + 0.5 * cos(
+        6.28318 * (
+          fresnel * 1.5 + vec3(0.0, 0.33, 0.67)
+        )
+      );
+
+      gl_FragColor = vec4(color, 1.0);
+    }
+  `,
+});
+
+const cylinder = new THREE.Mesh(cylinderGeometry, cylinderMaterial);
+
+const cylinders = [];
+
+for (let i = 0; i < 300; i++) {
+  const clone = cylinder.clone();
+
+  clone.position.set(
+    Math.random() * 40 - 20,
+    Math.random() * 40 - 20,
+    Math.random() * 40 - 20,
+  );
+
+  // Individual animation properties
+  clone.userData = {
+    startY: clone.position.y,
+    moveSpeed: Math.random() * 0.5 + 0.1,
+    moveDistance: Math.random() * 4 + 1,
+    rotationSpeed: Math.random() * 0.3 + 0.1,
+    rotationAmount: Math.random() * 0.4 + 0.1,
+    phase: Math.random() * Math.PI * 2,
+  };
+
+  scene.add(clone);
+
+  cylinders.push(clone);
+}
+
+// orbBox ///////////////////////////////////
+
+const sphereGeometry = new THREE.SphereGeometry(
+  0.5, // radius
+  16, // width segments
+  16, // height segments
+);
+
+const sphereMaterial = new THREE.MeshPhysicalMaterial({
+  color: "#210033",
+  metalness: 0.6,
+  roughness: 0.05,
+  clearcoat: 1,
+  clearcoatRoughness: 0.05,
+});
+
+const sphere = new THREE.Mesh(sphereGeometry, sphereMaterial);
+
+const spheres = [];
+
+const columns = 10;
+const rows = 5;
+const layers = 6;
+
+const spacing = 2;
+
+const sphereGroup = new THREE.Group();
+
+scene.add(sphereGroup);
+
+for (let x = 0; x < columns; x++) {
+  for (let y = 0; y < rows; y++) {
+    for (let z = 0; z < layers; z++) {
+      const clone = sphere.clone();
+
+      clone.position.set(
+        (x - (columns - 1) / 2) * spacing,
+        (y - (rows - 1) / 2) * spacing,
+        (z - (layers - 1) / 2) * spacing,
+      );
+
+      // Individual animation properties
+      clone.userData = {
+        startY: clone.position.y,
+        moveSpeed: Math.random() * 0.5 + 0.1,
+        moveDistance: Math.random() * 4 + 1,
+        rotationSpeed: Math.random() * 0.3 + 0.1,
+        rotationAmount: Math.random() * 0.4 + 0.1,
+        phase: Math.random() * Math.PI * 2,
+        pulseSpeed: Math.random() * 0.5 + 0.1,
+        pulsePhase: Math.random() * Math.PI * 2,
+      };
+
+      sphereGroup.add(clone);
+
+      spheres.push(clone);
+    }
+  }
+}
 // KEYBOARD CONTROLS ///////////////////////////////////
 
 const keys = {
@@ -875,6 +1028,88 @@ const sphereColorF = new THREE.Color("#00ffd5");
 
 let animationTime = 0;
 
+///////////////////shiney
+const audioContext = new AudioContext();
+
+document.addEventListener("click", () => {
+  audioContext.resume();
+});
+
+function playShine() {
+  const now = audioContext.currentTime;
+  const frequency = 800 + Math.random() * 800;
+
+  for (let i = 0; i < 3; i++) {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    const start = now + i * 0.04;
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency * (1 + i * 0.5);
+
+    gain.gain.setValueAtTime(0.0001, start);
+    gain.gain.exponentialRampToValueAtTime(0.06, start + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.3);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(start);
+    oscillator.stop(start + 0.35);
+  }
+}
+
+function playDeepSound() {
+  const now = audioContext.currentTime;
+  const frequency = 110;
+
+  const harmonics = [1, 1.5, 2];
+
+  harmonics.forEach((harmonic, i) => {
+    const oscillator = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    oscillator.type = "sine";
+    oscillator.frequency.value = frequency * harmonic;
+
+    gain.gain.setValueAtTime(0.0001, now);
+
+    gain.gain.exponentialRampToValueAtTime(0.12 / (i + 1), now + 0.3);
+
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 4);
+
+    oscillator.connect(gain);
+    gain.connect(audioContext.destination);
+
+    oscillator.start(now);
+    oscillator.stop(now + 4.1);
+  });
+}
+
+/////update
+const objectBox = new THREE.Box3();
+
+function checkObjectCollisions() {
+  cameraBox.setFromCenterAndSize(camera.position, cameraSize);
+
+  scene.updateMatrixWorld(true);
+
+  const objects = [...spheres, ...cylinders];
+
+  objects.forEach((object) => {
+    objectBox.setFromObject(object);
+
+    const touching = cameraBox.intersectsBox(objectBox);
+
+    if (touching && !object.userData.isTouching) {
+      playShine();
+    }
+
+    object.userData.isTouching = touching;
+  });
+}
+
 // ANIMATION LOOP ///////////////////////////////////
 
 function animate() {
@@ -882,6 +1117,37 @@ function animate() {
   animationTime += delta;
 
   movePlayer(delta);
+
+  sphereGroup.rotation.x += 0.1 * delta;
+  sphereGroup.rotation.y += 0.2 * delta;
+  sphereGroup.rotation.z += 0.05 * delta;
+
+  // INDIVIDUAL SPHERE PULSING
+
+  spheres.forEach((sphere) => {
+    const data = sphere.userData;
+
+    const pulse =
+      1 + Math.sin(animationTime * data.pulseSpeed + data.pulsePhase) * 0.8;
+
+    sphere.scale.setScalar(pulse);
+  });
+
+  // CYLINDER ANIMATIONS
+
+  cylinders.forEach((cylinder) => {
+    const data = cylinder.userData;
+
+    // Move up and down
+    cylinder.position.y =
+      data.startY +
+      Math.sin(animationTime * data.moveSpeed + data.phase) * data.moveDistance;
+
+    // Rock back and forth on y axis
+    cylinder.rotation.y =
+      Math.sin(animationTime * data.rotationSpeed + data.phase) *
+      data.rotationAmount;
+  });
 
   // Rotate collision helpers
   sphereHelperOne.rotation.y += rsOne * delta;
@@ -941,6 +1207,8 @@ function animate() {
     sphereColorF,
     (Math.sin(animationTime * 0.8) + 1) / 2,
   );
+
+  checkObjectCollisions();
 
   checkCollisionOne();
   checkCollisionTwo();
