@@ -110,7 +110,7 @@ cameraBox.setFromCenterAndSize(camera.position, cameraSize);
 // Visualize camera bounding box
 const cameraHelper = new THREE.Box3Helper(cameraBox, 0xffff00);
 
-scene.add(cameraHelper);
+// scene.add(cameraHelper);
 
 // RENDERER ///////////////////////////////////
 
