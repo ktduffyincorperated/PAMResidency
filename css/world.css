@@ -26,6 +26,15 @@ body {
   overflow: hidden;
 }
 
+.controlB {
+  position: absolute;
+  bottom: 1vw;
+  right: 1vh;
+  width: 10vw;
+
+  z-index: 2000;
+}
+
 #openClick {
   position: absolute;
   display: block;
@@ -63,13 +72,37 @@ body {
   }
 }
 
-#controls img {
+.controlB {
+  position: absolute;
+  bottom: 1vw;
+  right: 1vh;
+  width: 10vw;
+  z-index: 2000;
+  transition: opacity 1s ease-in-out 0s;
+}
+
+.allControls {
   position: absolute;
   bottom: 1vw;
   right: 1vh;
   width: 30vw;
-
+  opacity: 0;
+  pointer-events: none;
   z-index: 2000;
+  transition: opacity 1s ease-in-out 0s;
+}
+
+/* Hide .controlB while hovering either .controlB or the revealed .allControls */
+.controlB:hover,
+.controlB:has(+ .allControls:hover) {
+  opacity: 0;
+}
+
+/* Show .allControls and let the cursor hold it open across its full 30vw area */
+.controlB:hover + .allControls,
+.allControls:hover {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 #popUpOne,
@@ -93,7 +126,12 @@ body {
 
   transition:
     opacity 3s ease,
-    visibility 3s;
+    visibility 3s ease,
+    background-color 2s ease;
+}
+
+.bgDark {
+  background-color: #001a0d;
 }
 
 #popUpOne.active,
@@ -153,6 +191,9 @@ body {
 .moon {
   background-color: #d0f0f5;
   margin: 0 0 1vh 12em;
+}
+
+.moonAni {
   animation: moon 20s ease-in-out infinite alternate;
 }
 
@@ -168,6 +209,9 @@ body {
 .sun {
   background-color: #fff1c4;
   margin: 1vh 12em 0 0;
+}
+
+.sunAni {
   animation: sun 20s ease-in-out infinite alternate;
 }
 
@@ -255,12 +299,12 @@ body {
   width: 10vw;
   position: absolute;
   top: 28vh;
-  left: 43vw;
+  left: 45vw;
 }
 
 .containTypeFour img {
   position: absolute;
-  width: 10vw;
+  width: 12vw;
   z-index: 1000;
 }
 
@@ -268,7 +312,7 @@ body {
   width: 10vw;
   position: absolute;
   top: 28vh;
-  left: 43vw;
+  left: 44vw;
 }
 
 .containTypeFive img {
@@ -278,7 +322,7 @@ body {
 }
 
 .containTypeSix {
-  width: 10vw;
+  width: 14vw;
   position: absolute;
   top: 28vh;
   left: 43vw;
@@ -307,7 +351,7 @@ body {
   width: 10vw;
   position: absolute;
   top: 28vh;
-  left: 41vw;
+  left: 42vw;
 }
 
 .containTypeSeven img {
@@ -323,7 +367,6 @@ body {
   margin: -4vh auto 0;
 }
 
-.buttoninterfaceOne,
 .buttonSkip {
   font-family: "MerchantCopy", sans-serif;
   position: relative;
@@ -337,7 +380,32 @@ body {
   z-index: 1000;
 }
 
-.buttonComplete {
+.buttonBeginOne,
+.buttonBeginTwo,
+.buttonBeginThree,
+.buttonBeginFour,
+.buttonBeginFive,
+.buttonBeginSix,
+.buttonBeginSeven {
+  font-family: "MerchantCopy", sans-serif;
+  position: relative;
+  text-align: center;
+  background-color: #f4e1f9;
+  /* width: 7.5vw; */
+  height: 1vh;
+  padding: 2.5vh 0;
+  flex: 1;
+  color: #736091;
+  z-index: 1000;
+}
+
+.buttonCompleteOne,
+.buttonCompleteTwo,
+.buttonCompleteThree,
+.buttonCompleteFour,
+.buttonCompleteFive,
+.buttonCompleteSix,
+.buttonCompleteSeven {
   font-family: "MerchantCopy", sans-serif;
   position: relative;
   text-align: center;
@@ -352,6 +420,12 @@ body {
 
 .hide {
   opacity: 0;
+}
+
+.hideTwo {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .containTrap {
@@ -419,11 +493,42 @@ body {
   transition: filter 0.3s ease;
 }
 
-/* @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-} */
+#popUpOne.bgDark {
+  background-color: #001a0d;
+}
+
+#popUpTwo.bgDark {
+  background-color: #001a0d;
+}
+
+#popUpThree.bgDark {
+  background-color: #001a0d;
+}
+
+#popUpFour.bgDark {
+  background-color: #001a0d;
+}
+
+#popUpFive.bgDark {
+  background-color: #001a0d;
+}
+
+#popUpSix.bgDark {
+  background-color: #001a0d;
+}
+
+#popUpSeven.bgDark {
+  background-color: #001a0d;
+}
+
+[class*="buttonBegin"],
+[class*="buttonComplete"],
+.buttonSkip {
+  transition:
+    opacity 1s ease,
+    visibility 1s ease;
+}
+
+[id^="popUp"] {
+  transition: background-color 2s ease;
+}

@@ -1,6 +1,8 @@
 import * as THREE from "three";
 import { PointerLockControls } from "three/addons/controls/PointerLockControls.js";
 import FakeGlowMaterial from "/js/FakeGlowMaterial.js";
+import { FontLoader } from "three/addons/loaders/FontLoader.js";
+import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
 
 // POPUP SETUP ///////////////////////////////////
 
@@ -13,10 +15,27 @@ const popUpSix = document.getElementById("popUpSix");
 const popUpSeven = document.getElementById("popUpSeven");
 const closeButtons = document.querySelectorAll(".buttonSkip, .closeButtonOne");
 const closeClick = document.getElementById("openClick");
-const begin = document.querySelector(".buttoninterfaceOne");
-const complete = document.querySelector(".buttonComplete");
+const beginOne = document.querySelector(".buttonBeginOne");
+const beginTwo = document.querySelector(".buttonBeginTwo");
+const beginThree = document.querySelector(".buttonBeginThree");
+const beginFour = document.querySelector(".buttonBeginFour");
+const beginFive = document.querySelector(".buttonBeginFive");
+const beginSix = document.querySelector(".buttonBeginSix");
+const beginSeven = document.querySelector(".buttonBeginSeven");
+
+const completeOne = document.querySelector(".buttonCompleteOne");
+const completeTwo = document.querySelector(".buttonCompleteTwo");
+const completeThree = document.querySelector(".buttonCompleteThree");
+const completeFour = document.querySelector(".buttonCompleteFour");
+const completeFive = document.querySelector(".buttonCompleteFive");
+const completeSix = document.querySelector(".buttonCompleteSix");
+const completeSeven = document.querySelector(".buttonCompleteSeven");
+const bgDark = document.querySelector(".bgDark");
 
 const hide = document.querySelector(".hide");
+
+const sunAni = document.querySelector("sunAni");
+const moonAni = document.querySelector(".moonAni");
 
 let isCollidingOne = false;
 let isCollidingTwo = false;
@@ -35,27 +54,159 @@ popUpFive.classList.remove("active");
 popUpSix.classList.remove("active");
 popUpSeven.classList.remove("active");
 
-begin.classList.remove("hide");
-complete.classList.add("hide");
+beginOne.classList.remove("hide");
+beginTwo.classList.remove("hide");
+beginThree.classList.remove("hide");
+beginFour.classList.remove("hide");
+beginFive.classList.remove("hide");
+beginSix.classList.remove("hide");
+beginSeven.classList.remove("hide");
+
+completeOne.classList.add("hide");
+completeTwo.classList.add("hide");
+completeThree.classList.add("hide");
+completeFour.classList.add("hide");
+completeFive.classList.add("hide");
+completeSix.classList.add("hide");
+completeSeven.classList.add("hide");
+
+// sunAni.classList.remove("sunAni");
+// moonAni.classList.remove("moonAni");
 
 closeClick.addEventListener("click", () => {
   closeClick.classList.add("closeClick");
   controls.lock();
 });
 
-if (begin) {
-  begin.addEventListener("click", () => {
+if (beginOne) {
+  beginOne.addEventListener("click", () => {
     popUpOne.querySelector(".buttonSkip").classList.add("hide");
-    begin.classList.add("hide");
-    complete.classList.remove("hide");
-
+    popUpOne.classList.add("bgDark");
+    beginOne.classList.add("hide");
+    completeOne.classList.remove("hide");
+    popUpOne.querySelector(".sun").classList.add("sunAni");
+    popUpOne.querySelector(".moon").classList.add("moonAni");
     controls.unlock();
   });
 }
 
-if (complete) {
-  complete.addEventListener("click", () => {
+if (beginTwo) {
+  beginTwo.addEventListener("click", () => {
+    popUpTwo.querySelector(".buttonSkip").classList.add("hide");
+    popUpTwo.classList.add("bgDark");
+    beginTwo.classList.add("hide");
+    completeTwo.classList.remove("hide");
+    popUpTwo.querySelector(".sun").classList.add("sunAni");
+    popUpTwo.querySelector(".moon").classList.add("moonAni");
+    controls.unlock();
+  });
+}
+
+if (beginThree) {
+  beginThree.addEventListener("click", () => {
+    popUpThree.querySelector(".buttonSkip").classList.add("hide");
+    popUpThree.classList.add("bgDark");
+    beginThree.classList.add("hide");
+    completeThree.classList.remove("hide");
+    popUpThree.querySelector(".sun").classList.add("sunAni");
+    popUpThree.querySelector(".moon").classList.add("moonAni");
+    controls.unlock();
+  });
+}
+
+if (beginFour) {
+  beginFour.addEventListener("click", () => {
+    popUpFour.querySelector(".buttonSkip").classList.add("hide");
+    popUpFour.classList.add("bgDark");
+    beginFour.classList.add("hide");
+    completeFour.classList.remove("hide");
+    popUpFour.querySelector(".sun").classList.add("sunAni");
+    popUpFour.querySelector(".moon").classList.add("moonAni");
+    controls.unlock();
+  });
+}
+
+if (beginFive) {
+  beginFive.addEventListener("click", () => {
+    popUpFive.querySelector(".buttonSkip").classList.add("hide");
+    popUpFive.classList.add("bgDark");
+    beginFive.classList.add("hide");
+    completeFive.classList.remove("hide");
+    popUpFive.querySelector(".sun").classList.add("sunAni");
+    popUpFive.querySelector(".moon").classList.add("moonAni");
+    controls.unlock();
+  });
+}
+
+if (beginSix) {
+  beginSix.addEventListener("click", () => {
+    popUpSix.querySelector(".buttonSkip").classList.add("hide");
+    popUpSix.classList.add("bgDark");
+    beginSix.classList.add("hide");
+    completeSix.classList.remove("hide");
+    popUpSix.querySelector(".sun").classList.add("sunAni");
+    popUpSix.querySelector(".moon").classList.add("moonAni");
+    controls.unlock();
+  });
+}
+
+if (beginSeven) {
+  beginSeven.addEventListener("click", () => {
+    popUpSeven.querySelector(".buttonSkip").classList.add("hide");
+    popUpSeven.classList.add("bgDark");
+    beginSeven.classList.add("hide");
+    completeSeven.classList.remove("hide");
+    popUpSeven.querySelector(".sun").classList.add("sunAni");
+    popUpSeven.querySelector(".moon").classList.add("moonAni");
+    controls.unlock();
+  });
+}
+
+if (completeOne) {
+  completeOne.addEventListener("click", () => {
     popUpOne.classList.remove("active");
+    controls.lock();
+  });
+}
+
+if (completeTwo) {
+  completeTwo.addEventListener("click", () => {
+    popUpTwo.classList.remove("active");
+    controls.lock();
+  });
+}
+
+if (completeThree) {
+  completeThree.addEventListener("click", () => {
+    popUpThree.classList.remove("active");
+    controls.lock();
+  });
+}
+
+if (completeFour) {
+  completeFour.addEventListener("click", () => {
+    popUpFour.classList.remove("active");
+    controls.lock();
+  });
+}
+
+if (completeFive) {
+  completeFive.addEventListener("click", () => {
+    popUpFive.classList.remove("active");
+    controls.lock();
+  });
+}
+
+if (completeSix) {
+  completeSix.addEventListener("click", () => {
+    popUpSix.classList.remove("active");
+    controls.lock();
+  });
+}
+
+if (completeSeven) {
+  completeSeven.addEventListener("click", () => {
+    popUpSeven.classList.remove("active");
     controls.lock();
   });
 }
@@ -127,6 +278,37 @@ const fogColor = 0x110024;
 scene.background = new THREE.Color(fogColor);
 
 scene.fog = new THREE.FogExp2(fogColor, 0.1);
+
+// text///////////////////////////////////
+const loader = new FontLoader();
+
+loader.load(
+  import.meta.env.BASE_URL + "assets/fonts/MerchantWide_Regular.json",
+  (font) => {
+    const geometry = new TextGeometry("to be continued", {
+      font,
+      size: 0.7,
+      depth: 0.05,
+      curveSegments: 12,
+      bevelEnabled: true,
+      bevelThickness: 0.02,
+      bevelSize: 0.015,
+      bevelSegments: 4,
+    });
+
+    // Center the pivot around the text bounds
+    geometry.center();
+
+    const material = new THREE.MeshBasicMaterial({
+      color: 0x160036,
+      fog: false,
+    });
+    const textMesh = new THREE.Mesh(geometry, material);
+    textMesh.position.set(0, 3, 10);
+    textMesh.rotation.y = Math.PI + Math.PI * 0.1;
+    scene.add(textMesh);
+  },
+);
 
 // PLANE ONE - yellow green///////////////////////////////////
 
@@ -1017,13 +1199,13 @@ const rsFive = 0.7;
 const rsSix = 0.9;
 const rsSeven = 0.8;
 
-const sphereColorA = new THREE.Color("#c8ff00");
+const sphereColorA = new THREE.Color("#ffbb00");
 const sphereColorB = new THREE.Color("#ff00ff");
 
-const sphereColorC = new THREE.Color("#8cff00");
-const sphereColorD = new THREE.Color("#00d5ff");
+const sphereColorC = new THREE.Color("#00d5ff");
+const sphereColorD = new THREE.Color("#8cff00");
 
-const sphereColorE = new THREE.Color("#ffbb00");
+const sphereColorE = new THREE.Color("#3957ff");
 const sphereColorF = new THREE.Color("#00ffd5");
 
 let animationTime = 0;
@@ -1179,14 +1361,14 @@ function animate() {
   );
 
   sphereHelperThree.material.color.lerpColors(
-    sphereColorC,
-    sphereColorD,
+    sphereColorE,
+    sphereColorF,
     (Math.sin(animationTime * 1.2 + 1) + 1) / 2,
   );
 
   sphereHelperFour.material.color.lerpColors(
-    sphereColorC,
-    sphereColorD,
+    sphereColorA,
+    sphereColorB,
     (Math.sin(animationTime * 1.2 + 1) + 1) / 2,
   );
 
@@ -1197,8 +1379,8 @@ function animate() {
   );
 
   sphereHelperSix.material.color.lerpColors(
-    sphereColorC,
-    sphereColorD,
+    sphereColorE,
+    sphereColorF,
     (Math.sin(animationTime * 1.2 + 1) + 1) / 2,
   );
 
